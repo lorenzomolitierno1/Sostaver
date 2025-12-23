@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Area Pic Nic - La Sosta Verde</title>
+
+<style>
+/* ===== BASE ===== */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f2f6f2;
+    color: #333;
+}
+
+/* ===== HEADER ===== */
+header {
+    background-image: url("background.jpg");
+    background-size: cover;
+    background-position: center;
+    height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+}
+
+header h1 {
+    position: relative;
+    color: #fff;
+    padding: 25px 35px;
+    border-radius: 12px;
+    font-size: 38px;
+    background: rgba(0,0,0,0.6);
+    animation: fadeDown 1.2s ease;
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== SEZIONI ===== */
+section {
+    padding: 50px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+h2 {
+    color: #2e7d32;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+p {
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* ===== SERVIZI ===== */
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.service-box {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.service-box:hover {
+    transform: translateY(-6px);
+}
+
+.service-box span {
+    font-size: 40px;
+}
+
+/* ===== SLIDER ===== */
+.slider {
+    position: relative;
+    max-width: 800px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.8s ease-in-out;
+}
+
+.slides img {
+    width: 100%;
+    flex-shrink: 0;
+    height: 350px;
+    object-fit: cover;
+}
+
+/* ===== PRENOTAZIONI ===== */
+form {
+    background: #fff;
+    padding: 30px;
+    border-radius: 18px;
+    max-width: 600px;
+    margin: auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+input, textarea, button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+button {
+    background-color: #25D366;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* ===== MAPPA ===== */
+.map {
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+/* ===== CONTATTI ===== */
+.contact {
+    background-color: #2e7d32;
+    color: #fff;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.contact a {
+    color: #fff;
+    background-color: #1b5e20;
+    padding: 12px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 26px;
+    }
+    .slides img {
+        height: 250px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h1>Area Pic Nic<br>La Sosta Verde 🌳</h1>
+</header>
+
+<section>
+<h2>Benvenuti</h2>
+<p>
+Un’oasi naturale immersa nel verde, ideale per famiglie,
+eventi e giornate di puro relax.
+</p>
+</section>
+
+<section>
+<h2>I Nostri Servizi</h2>
+<div class="services">
+    <div class="service-box"><span>🌳</span><p>Area Pic Nic</p></div>
+    <div class="service-box"><span>🪑</span><p>Tavoli e Panche</p></div>
+    <div class="service-box"><span>⛺</span><p>Gazebi</p></div>
+    <div class="service-box"><span>🚻</span><p>Bagni Chimici</p></div>
+</div>
+</section>
+
+<!-- SLIDER GALLERIA -->
+<section>
+<h2>Galleria</h2>
+<div class="slider">
+    <div class="slides" id="slides">
+        <img src="foto1.jpg" alt="Cavalli nella natura">
+        <img src="foto2.jpg" alt="Famiglie nel verde">
+        <img src="foto3.jpg" alt="Relax all'aperto">
+    </div>
+</div>
+<p>📸 Seguici su Instagram: <strong>@areapicniclasostaverde</strong></p>
+</section>
+
+<!-- PRENOTAZIONI WHATSAPP -->
+<section>
+<h2>Prenota Ora</h2>
+<form onsubmit="sendWhatsApp(); return false;">
+    <input type="text" id="nome" placeholder="Nome e Cognome" required>
+    <input type="tel" id="telefono" placeholder="Telefono" required>
+    <input type="date" id="data" required>
+    <textarea id="messaggio" rows="4" placeholder="Numero persone / richieste speciali"></textarea>
+    <button type="submit">Invia su WhatsApp</button>
+</form>
+</section>
+
+<section>
+<h2>Dove Siamo</h2>
+<div class="map">
+<iframe 
+src="https://www.google.com/maps?q=Letino%20SP%20273&output=embed"
+width="100%" height="400" style="border:0;" loading="lazy">
+</iframe>
+</div>
+</section>
+
+<section class="contact">
+<h2>Contatti</h2>
+<p>📍 Letino (CE) – SP 273</p>
+<a href="https://wa.me/393881935659" target="_blank">Scrivici su WhatsApp</a>
+</section>
+
+<footer>
+© 2025 Area Pic Nic "La Sosta Verde" 🌿
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+let index = 0;
+const slides = document.getElementById("slides");
+const total = slides.children.length;
+
+setInterval(() => {
+    index = (index + 1) % total;
+    slides.style.transform = `translateX(-${index * 100}%)`;
+}, 3500);
+
+function sendWhatsApp() {
+    const nome = document.getElementById("nome").value;
+    const telefono = document.getElementById("telefono").value;
+    const data = document.getElementById("data").value;
+    const messaggio = document.getElementById("messaggio").value;
+
+    const testo = 
+`Prenotazione Area Pic Nic La Sosta Verde 🌳
+Nome: ${nome}
+Telefono: ${telefono}
+Data: ${data}
+Richieste: ${messaggio}`;
+
+    const url = "https://wa.me/393881935659?text=" + encodeURIComponent(testo);
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
